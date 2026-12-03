@@ -48,6 +48,7 @@ import "../models/GraphicsQuote.js";
 import "../models/Inquiry.js";
 import "../models/PageMeta.js";
 import "../models/Project.js";
+import "../models/RemovedPath.js";
 import "../models/Service.js";
 import "../models/SiteContent.js";
 import "../models/Team.js";
@@ -61,6 +62,7 @@ const EXPECTED = [
   "Inquiry",
   "PageMeta",
   "Project",
+  "RemovedPath",
   "Service",
   "SiteContent",
   "Team",

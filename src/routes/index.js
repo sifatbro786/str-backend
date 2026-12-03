@@ -13,6 +13,7 @@ import pageMetaRoutes from "./pageMeta.routes.js";
 import siteContentRoutes from "./siteContent.routes.js";
 import statsRoutes from "./stats.routes.js";
 import uploadRoutes from "./upload.routes.js";
+import redirectRoutes from "./redirect.routes.js";
 
 const router = Router();
 
@@ -41,6 +42,8 @@ router.use("/graphics-quotes", graphicsQuoteRoutes);
 router.use("/page-meta", pageMetaRoutes);
 router.use("/site-content", siteContentRoutes);
 router.use("/stats", statsRoutes);
+/* Dead public URL → its replacement. Read-only; see models/RemovedPath.js. */
+router.use("/redirects", redirectRoutes);
 // Writes only. The files themselves are served as static assets from
 // env.upload.publicPath in app.js, outside this router and outside the limiter.
 router.use("/uploads", uploadRoutes);

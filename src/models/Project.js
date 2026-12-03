@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import slugify from "slugify";
 
 import { areServiceTypes } from "../utils/serviceTypes.js";
+import rememberRemovedSlug from "../utils/rememberRemovedSlug.js";
 
 /**
  * ── THE SERVICE TAXONOMY IS NOT A LIST IN THIS FILE ANY MORE ─────────────
@@ -148,9 +149,11 @@ projectSchema.pre("validate", function (next) {
  * findOneAndUpdate does not fire pre('validate'), so a title change coming
  * from the admin PATCH would otherwise keep the stale slug forever.
  *
- * Regenerating changes the public URL. That is the correct trade for an agency
- * site where slugs are corrected shortly after publishing; if a redirect table
- * is ever added, emit the old slug here instead of dropping it.
+ * Regenerating changes the public URL, so the old one is written to the
+ * RemovedPath collection by the plugin below (old → new on a rename,
+ * old → /projects on a delete) and the public detail page redirects it. Do not
+ * emit the old slug from this hook — the plugin has to read it BEFORE the
+ * update runs and compare AFTER, which a single pre-hook cannot do.
  */
 projectSchema.pre("findOneAndUpdate", function (next) {
   const update = this.getUpdate() || {};
@@ -163,5 +166,7 @@ projectSchema.pre("findOneAndUpdate", function (next) {
   this.setUpdate(update);
   next();
 });
+
+projectSchema.plugin(rememberRemovedSlug, { base: "/projects" });
 
 export default mongoose.model("Project", projectSchema);
